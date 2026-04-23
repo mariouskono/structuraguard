@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex items-center justify-center min-h-[85vh] px-4 bg-gray-50 dark:bg-darkBg">
+    
+    <div class="bg-white dark:bg-cardDark p-8 sm:p-12 rounded-[2.5rem] shadow-2xl text-center max-w-md w-full border border-gray-100 dark:border-gray-800 relative overflow-hidden group hover:shadow-primary/20 transition-all duration-500">
+        
+        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-br from-primary via-blue-500 to-cyan-400 opacity-10 group-hover:opacity-20 transition duration-500"></div>
+        
+        <div class="relative z-10 mb-6 mt-4">
+            <div class="w-40 h-40 mx-auto rounded-full p-1.5 bg-gradient-to-tr from-primary to-cyan-400 shadow-lg">
+                <div class="w-full h-full rounded-full overflow-hidden border-4 border-white dark:border-cardDark bg-gray-200">
+                    <img src="{{ url_for('static', filename='images/profilepic.jpg') }}" 
+                         alt="Bertnardo Mario Uskono" 
+                         class="w-full h-full object-cover transform transition duration-500 group-hover:scale-110">
+                </div>
+            </div>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2 tracking-tight">Bertnardo Mario Uskono</h2>
+        
+        <div class="mb-8">
+            <span class="text-primary font-semibold text-xs sm:text-sm bg-blue-50 dark:bg-blue-900/30 px-4 py-1.5 rounded-full border border-blue-100 dark:border-blue-800">
+                AI/ML Engineer & Data Science Enthusiast
+            </span>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-6">
+            
+            <a href="https://www.linkedin.com/in/bertnardo-mario-uskono/" target="_blank" class="group/icon flex flex-col items-center">
+                <div class="p-3 bg-gray-50 dark:bg-gray-800 rounded-full group-hover/icon:bg-blue-600 transition duration-300 shadow-sm">
+                    <i data-lucide="linkedin" class="w-6 h-6 text-gray-600 dark:text-gray-400 group-hover/icon:text-white transition"></i>
+                </div>
+            </a>
+
+            <a href="https://mariouskono.netlify.app/" target="_blank" class="group/icon flex flex-col items-center">
+                <div class="p-3 bg-gray-50 dark:bg-gray-800 rounded-full group-hover/icon:bg-emerald-500 transition duration-300 shadow-sm">
+                    <i data-lucide="globe" class="w-6 h-6 text-gray-600 dark:text-gray-400 group-hover/icon:text-white transition"></i>
+                </div>
+            </a>
+
+            <a href="mailto:bertnardouskono@gmail.com" class="group/icon flex flex-col items-center">
+                <div class="p-3 bg-gray-50 dark:bg-gray-800 rounded-full group-hover/icon:bg-red-500 transition duration-300 shadow-sm">
+                    <i data-lucide="mail" class="w-6 h-6 text-gray-600 dark:text-gray-400 group-hover/icon:text-white transition"></i>
+                </div>
+            </a>
+
+            <a href="https://github.com/mariouskono" target="_blank" class="group/icon flex flex-col items-center">
+                <div class="p-3 bg-gray-50 dark:bg-gray-800 rounded-full group-hover/icon:bg-gray-900 dark:group-hover/icon:bg-white transition duration-300 shadow-sm">
+                    <i data-lucide="github" class="w-6 h-6 text-gray-600 dark:text-gray-400 group-hover/icon:text-white dark:group-hover/icon:text-black transition"></i>
+                </div>
+            </a>
+
+            <a href="https://www.kaggle.com/bertnardomariouskono" target="_blank" class="group/icon flex flex-col items-center">
+                <div class="p-3 bg-gray-50 dark:bg-gray-800 rounded-full group-hover/icon:bg-blue-400 transition duration-300 shadow-sm">
+                    <i data-lucide="trophy" class="w-6 h-6 text-gray-600 dark:text-gray-400 group-hover/icon:text-white transition"></i>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

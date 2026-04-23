@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StructuraGuard AI</title>
+    <link rel="icon" href="https://img.icons8.com/color/48/wall.png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                    colors: {
+                        primary: '#2563EB',
+                        darkBg: '#0F172A',
+                        cardDark: '#1E293B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { transition: background-color 0.3s ease, color 0.3s ease; }
+        .glass-nav { backdrop-filter: blur(10px); background-color: rgba(255, 255, 255, 0.8); }
+        .dark .glass-nav { background-color: rgba(15, 23, 42, 0.8); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 dark:bg-darkBg dark:text-gray-100 flex flex-col min-h-screen">
+
+    <nav class="glass-nav border-b dark:border-gray-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="/" class="flex items-center group">
+                    <div class="bg-primary/10 p-2 rounded-lg group-hover:bg-primary/20 transition">
+                        <i data-lucide="shield-alert" class="text-primary w-6 h-6"></i>
+                    </div>
+                    <span class="ml-3 font-bold text-xl tracking-tight text-gray-900 dark:text-white">StructuraGuard</span>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="/" class="px-4 py-2 rounded-full text-sm font-medium transition {{ 'bg-primary/10 text-primary' if page == 'home' else 'hover:bg-gray-100 dark:hover:bg-gray-800' }}">Beranda</a>
+                    <a href="/about" class="px-4 py-2 rounded-full text-sm font-medium transition {{ 'bg-primary/10 text-primary' if page == 'about' else 'hover:bg-gray-100 dark:hover:bg-gray-800' }}">Tentang Project</a>
+                    <a href="/detect" class="px-4 py-2 rounded-full text-sm font-medium transition {{ 'bg-primary/10 text-primary' if page == 'detect' else 'hover:bg-gray-100 dark:hover:bg-gray-800' }}">Uji Coba</a>
+                    <a href="/author" class="px-4 py-2 rounded-full text-sm font-medium transition {{ 'bg-primary/10 text-primary' if page == 'author' else 'hover:bg-gray-100 dark:hover:bg-gray-800' }}">Author</a>
+                    
+                    <button onclick="toggleTheme()" class="ml-4 p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition relative overflow-hidden group">
+                        <i id="icon-sun" data-lucide="sun" class="w-5 h-5 hidden dark:block text-yellow-400"></i>
+                        <i id="icon-moon" data-lucide="moon" class="w-5 h-5 block dark:hidden text-gray-600"></i>
+                    </button>
+                </div>
+
+                <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-cardDark border-b dark:border-gray-700 absolute w-full">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="/" class="block px-3 py-2 rounded-lg font-medium hover:bg-gray-50 dark:hover:bg-gray-800">Beranda</a>
+                <a href="/about" class="block px-3 py-2 rounded-lg font-medium hover:bg-gray-50 dark:hover:bg-gray-800">Tentang Project</a>
+                <a href="/detect" class="block px-3 py-2 rounded-lg font-medium hover:bg-gray-50 dark:hover:bg-gray-800">Uji Coba</a>
+                <a href="/author" class="block px-3 py-2 rounded-lg font-medium hover:bg-gray-50 dark:hover:bg-gray-800">Author</a>
+                <button onclick="toggleTheme()" class="w-full text-left px-3 py-2 text-primary font-medium">Ganti Tema</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="mt-auto py-8 bg-white dark:bg-cardDark border-t dark:border-gray-800">
+        <div class="text-center text-sm text-gray-500">
+            <p>&copy; 2026 StructuraGuard. IDCamp 2025 Challenge.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        
+        const html = document.documentElement;
+        if (localStorage.getItem('theme') === 'dark') html.classList.add('dark');
+        else html.classList.remove('dark');
+
+        function toggleTheme() {
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+        }
+    </script>
+</body>
+</html>

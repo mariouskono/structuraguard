@@ -1,0 +1,226 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-8">
+    <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold dark:text-white mb-2">Uji Coba Deteksi</h2>
+        <p class="text-gray-500">Pilih metode input gambar di bawah ini</p>
+    </div>
+
+    <div class="flex justify-center mb-8">
+        <div class="bg-gray-100 dark:bg-gray-800 p-1 rounded-xl inline-flex shadow-inner">
+            <button onclick="switchTab('upload')" id="tab-upload" class="px-6 py-2.5 rounded-lg text-sm font-medium transition-all bg-white dark:bg-cardDark text-primary shadow-sm">
+                <i data-lucide="image-plus" class="inline w-4 h-4 mr-2"></i> Upload Gambar
+            </button>
+            <button onclick="switchTab('camera')" id="tab-camera" class="px-6 py-2.5 rounded-lg text-sm font-medium transition-all text-gray-500 hover:text-gray-700 dark:text-gray-400">
+                <i data-lucide="camera" class="inline w-4 h-4 mr-2"></i> Kamera Real-time
+            </button>
+        </div>
+    </div>
+
+    <div id="view-upload" class="bg-white dark:bg-cardDark p-8 rounded-3xl shadow-lg border border-gray-100 dark:border-gray-800">
+        
+        <div id="dropzone" class="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-2xl h-64 flex flex-col items-center justify-center cursor-pointer hover:border-primary hover:bg-blue-50 dark:hover:bg-gray-800 transition relative">
+            <input type="file" id="fileInput" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" accept="image/*" onchange="handleUpload(this)">
+            <div class="bg-blue-100 dark:bg-blue-900/30 p-4 rounded-full mb-3">
+                <i data-lucide="cloud-upload" class="w-8 h-8 text-primary"></i>
+            </div>
+            <p class="text-gray-600 dark:text-gray-300 font-medium">Klik atau Drag foto beton di sini</p>
+            <p class="text-xs text-gray-400 mt-1">JPEG, PNG support</p>
+        </div>
+
+        <div id="preview-container" class="hidden relative mt-4">
+            <button onclick="resetUpload()" class="absolute -top-3 -right-3 bg-red-500 text-white p-1.5 rounded-full shadow-lg hover:bg-red-600 z-10 transition transform hover:scale-110">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            
+            <img id="preview-img" class="w-full h-80 object-cover rounded-2xl shadow-md border dark:border-gray-700">
+            
+            <div id="loading-upload" class="hidden mt-4 text-center">
+                <i data-lucide="loader-2" class="animate-spin w-8 h-8 text-primary mx-auto"></i>
+                <p class="text-sm text-gray-400 mt-2">Menganalisis struktur...</p>
+            </div>
+            
+            <div id="result-box" class="hidden mt-6 p-4 rounded-xl text-center border">
+                <p id="res-status" class="text-xs font-bold tracking-widest uppercase mb-1">STATUS</p>
+                <h3 id="res-label" class="text-2xl font-bold mb-1">Label</h3>
+                <p id="res-conf" class="text-sm opacity-80">Confidence: 0%</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-camera" class="hidden bg-black rounded-3xl overflow-hidden shadow-2xl relative mx-auto max-w-2xl">
+        
+        <div class="relative w-full h-[60vh] md:h-auto md:aspect-video bg-gray-900 flex items-center justify-center">
+            
+            <video id="videoElement" autoplay playsinline class="max-w-full max-h-full w-full h-full object-contain transform scale-x-[-1]"></video>
+            <canvas id="canvasElement" class="hidden"></canvas>
+            
+            <div id="cam-overlay" class="absolute top-4 left-4 bg-black/60 backdrop-blur-md px-4 py-2 rounded-lg border border-white/10 hidden z-10">
+                <div class="flex items-center space-x-3">
+                    <div id="cam-indicator" class="w-3 h-3 rounded-full bg-gray-400"></div>
+                    <div>
+                        <p id="cam-label" class="text-white font-bold text-sm leading-none">Scanning...</p>
+                        <p id="cam-conf" class="text-gray-300 text-xs mt-0.5">--</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-6 bg-gray-900 flex justify-center gap-4 z-20 relative">
+            <button onclick="startCamera()" class="px-6 py-3 bg-primary hover:bg-blue-600 text-white rounded-full font-medium flex items-center transition shadow-lg shadow-blue-900/20">
+                <i data-lucide="power" class="w-5 h-5 mr-2"></i> Start
+            </button>
+            <button onclick="stopCamera()" class="px-6 py-3 bg-gray-700 hover:bg-gray-600 text-white rounded-full font-medium flex items-center transition">
+                <i data-lucide="square" class="w-5 h-5 mr-2"></i> Stop
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- TABS LOGIC ---
+    function switchTab(mode) {
+        document.getElementById('view-upload').classList.add('hidden');
+        document.getElementById('view-camera').classList.add('hidden');
+        
+        // Reset Button Styles
+        const btnUpload = document.getElementById('tab-upload');
+        const btnCamera = document.getElementById('tab-camera');
+        
+        btnUpload.className = "px-6 py-2.5 rounded-lg text-sm font-medium transition-all text-gray-500 hover:text-gray-700 dark:text-gray-400";
+        btnCamera.className = "px-6 py-2.5 rounded-lg text-sm font-medium transition-all text-gray-500 hover:text-gray-700 dark:text-gray-400";
+
+        if(mode === 'upload') {
+            document.getElementById('view-upload').classList.remove('hidden');
+            btnUpload.className = "px-6 py-2.5 rounded-lg text-sm font-medium transition-all bg-white dark:bg-cardDark text-primary shadow-sm";
+            stopCamera();
+        } else {
+            document.getElementById('view-camera').classList.remove('hidden');
+            btnCamera.className = "px-6 py-2.5 rounded-lg text-sm font-medium transition-all bg-white dark:bg-cardDark text-primary shadow-sm";
+        }
+        lucide.createIcons();
+    }
+
+    // --- UPLOAD LOGIC ---
+    function resetUpload() {
+        document.getElementById('fileInput').value = ""; // Reset input
+        document.getElementById('preview-container').classList.add('hidden');
+        document.getElementById('dropzone').classList.remove('hidden');
+        document.getElementById('result-box').classList.add('hidden');
+    }
+
+    async function handleUpload(input) {
+        if (input.files && input.files[0]) {
+            const file = input.files[0];
+            
+            // Tampilkan Preview & Sembunyikan Dropzone
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('preview-img').src = e.target.result;
+                document.getElementById('dropzone').classList.add('hidden');
+                document.getElementById('preview-container').classList.remove('hidden');
+            }
+            reader.readAsDataURL(file);
+
+            // Kirim ke API
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            const loader = document.getElementById('loading-upload');
+            const resBox = document.getElementById('result-box');
+            
+            resBox.classList.add('hidden');
+            loader.classList.remove('hidden');
+
+            try {
+                const response = await fetch('/predict_api', { method: 'POST', body: formData });
+                const data = await response.json();
+                
+                loader.classList.add('hidden');
+                resBox.classList.remove('hidden');
+                
+                // Update UI Hasil
+                document.getElementById('res-label').innerText = data.label;
+                document.getElementById('res-conf').innerText = `Confidence: ${data.confidence}`;
+                document.getElementById('res-status').innerText = data.status;
+
+                if (data.is_danger) {
+                    resBox.className = "mt-6 p-4 rounded-xl text-center border border-red-200 bg-red-50 dark:bg-red-900/20 dark:border-red-800 text-red-600 dark:text-red-300";
+                } else {
+                    resBox.className = "mt-6 p-4 rounded-xl text-center border border-green-200 bg-green-50 dark:bg-green-900/20 dark:border-green-800 text-green-600 dark:text-green-300";
+                }
+
+            } catch (error) {
+                console.error(error);
+                loader.classList.add('hidden');
+                alert("Gagal memproses gambar.");
+            }
+        }
+    }
+
+    // --- CAMERA LOGIC ---
+    let videoStream;
+    let scanInterval;
+
+    async function startCamera() {
+        const video = document.getElementById('videoElement');
+        try {
+            videoStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+            video.srcObject = videoStream;
+            document.getElementById('cam-overlay').classList.remove('hidden');
+            
+            // Scan setiap 1 detik
+            scanInterval = setInterval(captureAndSend, 1000); 
+
+        } catch (err) {
+            alert("Kamera tidak dapat diakses.");
+        }
+    }
+
+    function stopCamera() {
+        if (videoStream) {
+            videoStream.getTracks().forEach(track => track.stop());
+            document.getElementById('videoElement').srcObject = null;
+        }
+        clearInterval(scanInterval);
+        document.getElementById('cam-overlay').classList.add('hidden');
+    }
+
+    async function captureAndSend() {
+        const video = document.getElementById('videoElement');
+        const canvas = document.getElementById('canvasElement');
+        
+        if (!video.videoWidth) return;
+
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        canvas.getContext('2d').drawImage(video, 0, 0);
+
+        canvas.toBlob(async (blob) => {
+            const formData = new FormData();
+            formData.append('file', blob, 'cam.jpg');
+
+            try {
+                const response = await fetch('/predict_api', { method: 'POST', body: formData });
+                const data = await response.json();
+
+                const indicator = document.getElementById('cam-indicator');
+                const label = document.getElementById('cam-label');
+                
+                label.innerText = data.label;
+                document.getElementById('cam-conf').innerText = data.confidence;
+
+                if(data.is_danger) {
+                    indicator.className = "w-3 h-3 rounded-full bg-red-500 animate-pulse";
+                    label.className = "text-red-400 font-bold text-sm leading-none";
+                } else {
+                    indicator.className = "w-3 h-3 rounded-full bg-green-500";
+                    label.className = "text-green-400 font-bold text-sm leading-none";
+                }
+
+            } catch (e) { console.log("Skip frame..."); }
+        }, 'image/jpeg', 0.7);
+    }
+</script>
+{% endblock %}

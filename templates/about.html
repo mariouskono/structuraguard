@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 py-16">
+    <h2 class="text-4xl font-bold text-center mb-12 dark:text-white">Dokumentasi Teknis</h2>
+
+    <div class="grid md:grid-cols-2 gap-8 mb-12">
+        <div class="bg-white dark:bg-cardDark p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800">
+            <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center mb-6">
+                <i data-lucide="target" class="text-primary w-6 h-6"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4 dark:text-white">Latar Belakang</h3>
+            <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                Indonesia merupakan wilayah *Ring of Fire*. Pasca gempa, inspeksi visual manual memakan waktu lama dan berisiko. 
+                Sistem ini menggunakan kecerdasan buatan (<strong>Deep Learning</strong>) untuk mempercepat triase kerusakan bangunan (Rapid Assessment) 
+                secara instan dan presisi.
+            </p>
+        </div>
+
+        <div class="bg-white dark:bg-cardDark p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800">
+            <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center mb-6">
+                <i data-lucide="cpu" class="text-purple-600 dark:text-purple-400 w-6 h-6"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4 dark:text-white">Spesifikasi Model</h3>
+            <div class="space-y-3">
+                <div class="flex justify-between border-b dark:border-gray-700 pb-2">
+                    <span class="text-gray-500">Base Model</span>
+                    <span class="font-mono font-medium dark:text-white">MobileNetV2 (Transfer Learning)</span>
+                </div>
+                <div class="flex justify-between border-b dark:border-gray-700 pb-2">
+                    <span class="text-gray-500">Input Shape</span>
+                    <span class="font-mono font-medium dark:text-white">128 x 128 x 3 (Speed Mode)</span>
+                </div>
+                <div class="flex justify-between border-b dark:border-gray-700 pb-2">
+                    <span class="text-gray-500">Validation Accuracy</span>
+                    <span class="font-mono font-bold text-green-500">99.80%</span>
+                </div>
+                <div class="flex justify-between pb-2">
+                    <span class="text-gray-500">Final Loss</span>
+                    <span class="font-mono font-medium dark:text-white">0.0060 (Ultra Low)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white dark:bg-cardDark rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden mb-12">
+        <div class="p-6 border-b dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50">
+            <h3 class="font-bold text-lg dark:text-white flex items-center">
+                <i data-lucide="layers" class="w-5 h-5 mr-2 text-gray-500"></i> Arsitektur Neural Network
+            </h3>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm text-gray-600 dark:text-gray-400">
+                <thead class="bg-gray-50 dark:bg-gray-800/50 uppercase font-semibold">
+                    <tr>
+                        <th class="px-6 py-4">Layer Type</th>
+                        <th class="px-6 py-4">Output Shape</th>
+                        <th class="px-6 py-4">Parameters</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y dark:divide-gray-800">
+                    <tr>
+                        <td class="px-6 py-4 font-mono">InputLayer</td>
+                        <td class="px-6 py-4 font-mono">(None, 128, 128, 3)</td>
+                        <td class="px-6 py-4">0</td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4 font-mono">MobileNetV2 (Frozen)</td>
+                        <td class="px-6 py-4 font-mono">(None, 4, 4, 1280)</td>
+                        <td class="px-6 py-4">2,257,984</td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4 font-mono">GlobalAveragePooling2D</td>
+                        <td class="px-6 py-4 font-mono">(None, 1280)</td>
+                        <td class="px-6 py-4">0</td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4 font-mono">Dropout (0.2)</td>
+                        <td class="px-6 py-4 font-mono">(None, 1280)</td>
+                        <td class="px-6 py-4">0</td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4 font-mono">Dense (Sigmoid)</td>
+                        <td class="px-6 py-4 font-mono">(None, 1)</td>
+                        <td class="px-6 py-4">1,281</td>
+                    </tr>
+                    <tr class="bg-blue-50/50 dark:bg-blue-900/10">
+                        <td class="px-6 py-4 font-bold text-primary">Total Params</td>
+                        <td class="px-6 py-4"></td>
+                        <td class="px-6 py-4 font-bold text-primary">~2.26M (Mobile Optimized)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="rounded-2xl bg-gray-900 border border-gray-700 overflow-hidden font-mono text-sm shadow-2xl">
+        <div class="flex items-center px-4 py-2 bg-gray-800 border-b border-gray-700">
+            <div class="flex space-x-2">
+                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+            </div>
+            <div class="ml-4 text-gray-400 text-xs">kaggle_training_log.txt</div>
+        </div>
+        <div class="p-6 text-gray-300 space-y-2 overflow-x-auto whitespace-pre">
+<p><span class="text-green-400">➜</span> <span class="text-blue-400">~/kaggle/working</span> $ python train.py --epochs 5 --batch_size 128</p>
+<p class="text-gray-500">Loading MobileNetV2 weights (ImageNet)...</p>
+<p>Epoch 1/5 [==============================] - accuracy: 0.9368 - val_accuracy: 0.9968</p>
+<p>Epoch 2/5 [==============================] - accuracy: 0.9970 - val_accuracy: 0.9974</p>
+<p>Epoch 3/5 [==============================] - accuracy: 0.9977 - val_accuracy: 0.9981</p>
+<p>Epoch 4/5 [==============================] - accuracy: 0.9975 - val_accuracy: 0.9982</p>
+<p>Epoch 5/5 [==============================]</p>
+<p class="ml-4 text-green-400">accuracy: 0.9980</p>
+<p class="ml-4 text-green-400">loss: 0.0069</p>
+<p class="ml-4 text-green-400 font-bold">val_accuracy: 0.9980</p>
+<p class="ml-4 text-green-400 font-bold">val_loss: 0.0060</p>
+<p><span class="text-green-400">➜</span> <span class="text-yellow-400">Result:</span> Model Saved Successfully. Ready for Deployment. 🚀</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
